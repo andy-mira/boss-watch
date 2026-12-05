@@ -6,7 +6,7 @@ cd "$(dirname "$0")"
 
 BLOCKLIST=".nova-blocklist.txt"
 FAIL=0
-MDFILES=$(git ls-files '*.md')
+MDFILES=$( (git ls-files '*.md'; git ls-files --others --exclude-standard '*.md') | sort -u )
 [ -z "$MDFILES" ] && { echo "prescan OK (no md files tracked)"; exit 0; }
 
 # 1) 词库短语扫描（跳过 # 注释行；短语整体匹配，不按空格拆）
